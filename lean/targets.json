@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0885703b6ff5677bb5ccba8cc4b99b6a8c278b8f0dc93caf2c9e37dc20385711",
-      "source": {
-        "revision": "5766af10c056f1b4dbbf467cd71cc7120a8aa5f1",
-        "path": "README.md",
-        "sha256": "b7dff76c7ea4a7728f1d275ae8616a1cc840fdecc1df2dfa449c40ef008e38fd",
-        "authors": [
-          "Tibor Szabó"
-        ],
-        "locator": "Author’s manuscript, Section 6, PDF page 22, first of the two questions after the constructions in Section 5. Definition 1 is on PDF page 3.",
-        "prior_credit": "Szabó posed the common-element question. Alp Albayrak’s version 1.0, Corollary 1.4 and the example immediately following it, gives a four-member maximum family on three integers with empty total intersection, answering the all-sizes reading in the negative."
-      },
       "reading": {
         "en": {
           "statement": "The manuscript’s literal all-sizes question. For every integer $n\\ge 1$, does every well-intersecting family $\\mathcal F$ on $[n]$ with $|\\mathcal F|=t(n)$ have an integer $c\\in[n]$ that belongs to every member of $\\mathcal F$? The asymptotic context of Section 6 leaves open whether Szabó intended the question only for sufficiently large $n$.",
@@ -35,7 +23,43 @@
           "title": "等差交集极值集族的公共点（原稿的全规模问法）",
           "value": "问在每个正整数底集规模上，公共点是否是集族达到最大基数的必要条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除 n=0。按定义 1，n=1 时 t(1)=1，{∅} 合法且无公共点。n=2 时 t(2)=2，任一最大族的两成员交非空。n=3 时 t(3)=4 并有无公共点的最大族。Albayrak 的非空成员约定排除 n=1 的空集反例，三点反例在两种约定下均成立。",
+        "correspondence": {
+          "conclusion": "对每个这样的 n 和 F，存在一个 c∈[n] 属于 F 的每个成员。",
+          "correspondence": "Lean 用自然数配合 1 ≤ n、区间幂集、有限集的相交及基数表达各个条件。存在量词位于族的全称量词内，因此 c 可随 n 与 F 改变。",
+          "definitions": "[n] 为 1 至 n 的闭整数区间。良好相交要求不同成员的交是非空、正步长的有限等差数列。t(n) 是合法族的最大基数。",
+          "hypotheses": "n 是正整数。F 是 [n] 的不同子集组成的良好相交族，且其基数等于 t(n)。",
+          "reviewer": "site-review-f7Mm1pt_nm5egNo61EzZEhZyHtDipcTcBJz8BTWngjk",
+          "scope": "只取同一作者稿中公共点问句的字面全规模读法。第 6 节关于渐近结构的讨论使充分大规模的理解仍然合理。",
+          "source_statement": "Tibor Szabó 作者稿 PDF 第 22 页第 6 节的成对问句中，第一句问每个极值系统是否都有一个公共整数。PDF 第 3 页定义 1 给出良好相交。"
+        },
+        "dependencies": "原问和术语依据 Szabó 作者稿。后来文献归功依据 Albayrak 1.0 的推论 1.4 及三点例子。Lean 文件导入 Mathlib，使用标准 Finset 与自然数上确界。",
+        "domains": "正整数 n，底集 [n]，有限子集与有限集族。等差交的首项本来可以用整数表达，但该项属于正整数底集。c 也属于 [n]。",
+        "evidence": {
+          "audit_sha256": "b62204aa05c2c13cab583b2b08080749380ebb733e62d312c3fdd381e9412a2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df1bdba338daa13f66ae5948d28d8470d853643957077c4c5ad2e03e65240121"
+        },
+        "nonvacuity": "每个规模的可达基数集合含 0 且被幂集大小 2^n 所界，故最大值达到。正规模的单个非空成员给出 t(n)≥1。",
+        "preparer": "site-publication-5766af10c056f1b4dbbf467cd71cc7120a8aa5f1",
+        "reviewer": "site-review-f7Mm1pt_nm5egNo61EzZEhZyHtDipcTcBJz8BTWngjk",
+        "source_sha256": "b7dff76c7ea4a7728f1d275ae8616a1cc840fdecc1df2dfa449c40ef008e38fd",
+        "target_digest": "0885703b6ff5677bb5ccba8cc4b99b6a8c278b8f0dc93caf2c9e37dc20385711"
+      },
+      "source": {
+        "authors": [
+          "Tibor Szabó"
+        ],
+        "locator": "Author’s manuscript, Section 6, PDF page 22, first of the two questions after the constructions in Section 5. Definition 1 is on PDF page 3.",
+        "path": "README.md",
+        "prior_credit": "Szabó posed the common-element question. Alp Albayrak’s version 1.0, Corollary 1.4 and the example immediately following it, gives a four-member maximum family on three integers with empty total intersection, answering the all-sizes reading in the negative.",
+        "revision": "5766af10c056f1b4dbbf467cd71cc7120a8aa5f1",
+        "sha256": "b7dff76c7ea4a7728f1d275ae8616a1cc840fdecc1df2dfa449c40ef008e38fd"
+      },
+      "state": "ready",
+      "target_digest": "0885703b6ff5677bb5ccba8cc4b99b6a8c278b8f0dc93caf2c9e37dc20385711"
     }
   }
 }
