@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-214241-CADB-EveryMaximumArithmeticIntersectionFamilyHasCommonElement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0885703b6ff5677bb5ccba8cc4b99b6a8c278b8f0dc93caf2c9e37dc20385711",
+      "source": {
+        "revision": "4f372a5e0a327f2c84e7dec0e8e6249694205efa",
+        "path": "README.md",
+        "sha256": "e306e818951491c6840df3ade1a79abdf7aded7b7437b8741e2eab02c37c1e39",
+        "authors": [
+          "Tibor Szabó"
+        ],
+        "locator": "Author’s manuscript, Section 6, PDF page 22, first of the two questions after the constructions in Section 5. Definition 1 is on PDF page 3.",
+        "prior_credit": "Szabó posed the common-element question. Alp Albayrak’s version 1.0, Corollary 1.4 and the example immediately following it, gives a four-member maximum family on three integers with empty total intersection, answering the all-sizes reading in the negative."
+      },
+      "reading": {
+        "en": {
+          "statement": "The manuscript’s literal all-sizes question. For every integer $n\\ge 1$, does every well-intersecting family $\\mathcal F$ on $[n]$ with $|\\mathcal F|=t(n)$ have an integer $c\\in[n]$ that belongs to every member of $\\mathcal F$? The asymptotic context of Section 6 leaves open whether Szabó intended the question only for sufficiently large $n$.",
+          "title": "A common element in every maximum arithmetic-intersection family (manuscript’s literal all-sizes question)",
+          "value": "Asks whether a common element is necessary for a family to attain the maximum size at every positive ground-set size."
+        },
+        "zh": {
+          "statement": "原稿的全规模问法。对每个整数 $n\\ge 1$，任意满足 $|\\mathcal F|=t(n)$ 的 $[n]$ 上的良好相交集族 $\\mathcal F$，是否都存在一个属于其每个成员的整数 $c\\in[n]$？第 6 节的渐近背景也容许另一种理解，即 Szabó 只对充分大的 $n$ 提问。原句没有写明这一限制。",
+          "title": "等差交集极值集族的公共点（原稿的全规模问法）",
+          "value": "问在每个正整数底集规模上，公共点是否是集族达到最大基数的必要条件。"
+        }
+      }
+    }
+  }
 }
