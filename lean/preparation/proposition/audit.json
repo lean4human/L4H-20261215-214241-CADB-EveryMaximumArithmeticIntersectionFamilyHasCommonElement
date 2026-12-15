@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 被排除，n=1、2、3 均在范围内。",
+      "clause": "positive-size",
+      "conclusion": "命题覆盖每个正规模。",
+      "definitions": "Lean 以自然数加下界 1 精确表示正整数。",
+      "dependencies": "作者稿第 2 页以最初 n 个正整数为底集。第 22 页公共点问句没有另写规模门槛。",
+      "hypotheses": "固定底集规模 n 为自然数，附上 1 ≤ n 的前提。它排除零规模并保留每个正整数规模，后续集族仍在同一 n 的底集上取值。",
+      "nonvacuity": "取 n=1 或 n=3 即满足下界。",
+      "quantifiers": "对每个正整数 n。外层量词先固定 n，再考察该规模的各个集族。",
+      "scope_and_credit": "全规模是冻结稿明确选取的字面读法。作者仍可能着眼于充分大的 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "幂集包含空集。空集只能出现在至多一个成员的合法族里。",
+      "clause": "family-domain",
+      "conclusion": "全族由 [n] 的不同子集组成。",
+      "definitions": "Finset.Icc 1 n 给出从 1 到 n 的闭区间，powerset 列出其全部子集。两层 Finset 对成员及成员中的元素去重。",
+      "dependencies": "Finset、Finset.Icc 及 Finset.powerset 的标准含义。",
+      "hypotheses": "族满足对该幂集的包含关系。",
+      "nonvacuity": "n≥1 时由单个 {1} 组成的族满足包含关系。",
+      "quantifiers": "集族的每个成员均是底集的子集。",
+      "scope_and_credit": "对应 Szabó 作者稿 PDF 第 3 页定义 1 的底集和集族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 个或 1 个成员时成对条件自动满足。成员本身可以是非等差集合。",
+      "clause": "distinct-pair-intersection",
+      "conclusion": "每个这样的交集为非空等差数列。",
+      "definitions": "A ∩ B 取两有限集的交，交集调用非空等差数列谓词。",
+      "dependencies": "使用幂集成员条件和非空等差数列定义。",
+      "hypotheses": "A、B 都属于该族且 A ≠ B。",
+      "nonvacuity": "例如 {{1},{1,2}} 的唯一无序对的交为 {1}，满足成对条件。",
+      "quantifiers": "量化族中每一对不同的 A、B。交换 A、B 的次序所得的交集相同。",
+      "scope_and_credit": "对应 Szabó 定义 1 的两两相交条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "length=1 合法。空集因 length>0 无法表示。任意二点集取两点之差为正步长。",
+      "clause": "nonempty-progression",
+      "conclusion": "交集恰好等于生成的有限等差数列。",
+      "definitions": "Finset.range 给出有界指标，image 构成全部项。d>0 使项值严格递增。题面虽允许整数首项，但 j=0 实际取到的首项属于 [n]，自然数表示等价。",
+      "dependencies": "Finset.range、Finset.image 及正步长的自然数加乘。",
+      "hypotheses": "步长和项数均为正，交集的定义域由集族约束落在 [n]。",
+      "nonvacuity": "{1,3} 可取 a=1、d=2、length=2。",
+      "quantifiers": "对每个待判定交集，存在 a、d、length。指标 j 取 0 至 length−1。",
+      "scope_and_credit": "这是与 Szabó 定义 1 的非空等差交在正整数底集上等价的参数化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空族提供基数 0。n≥1 时 {{1}} 提供基数 1，所有合法族大小都不超过 2^n。",
+      "clause": "maximum-cardinality",
+      "conclusion": "所得值可达到且不小于任一合法族的基数。",
+      "definitions": "maxArithInterCard 取这些基数的自然数上确界。非空有界的自然数集有最大元，上确界等于该最大元。",
+      "dependencies": "有限幂集的基数上界及自然数中非空有界集合取最大值的性质。",
+      "hypotheses": "仅计入满足 IsArithInterSet 的有限集族。",
+      "nonvacuity": "正规模时至少有一个最大族且最大族非空。",
+      "quantifiers": "取所有可由合法族实现的自然数基数，其中每个基数有一个合法族见证。",
+      "scope_and_credit": "题面以 t(n) 写 Szabó 的 N₁，数值计算是 E272 背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时有具备公共点和无公共点的最大族，两者都进入量词。",
+      "clause": "maximum-family",
+      "conclusion": "公共点要求适用于每个达到最大基数的族。",
+      "definitions": "card 计有限集族的成员数，右侧是全部合法族可达的最大基数。",
+      "dependencies": "依赖已定义且可达到的最大基数。",
+      "hypotheses": "IsArithInterSet n family 且 family.card = maxArithInterCard n。",
+      "nonvacuity": "三点反例具有四个成员，三点上的任何合法族至多四个成员。",
+      "quantifiers": "任取该规模的合法族，再要求其基数达到 t(n)。",
+      "scope_and_credit": "extremal system 在文中指达到最大基数的系统。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 的三个二点集与一个三点集两两良好相交，三个二点集的总交已经为空。",
+      "clause": "common-element",
+      "conclusion": "全族交集非空。否证可由一个正规模、一个最大合法族及其空全交集给出。",
+      "definitions": "c ∈ Finset.Icc 1 n 对应 c∈[n]，全体成员的成员关系刻画全族交集。",
+      "dependencies": "使用区间、最大基数和逐成员的 Finset 归属关系。",
+      "hypotheses": "给定正规模及达到最大基数的合法族。",
+      "nonvacuity": "每个最大族有成员，三点反例使结论真实地失败。",
+      "quantifiers": "对已固定的 n 和最大族，存在一个 c，使同一个 c 属于该族的全部成员。",
+      "scope_and_credit": "Szabó 提出公共点问句。Albayrak 1.0 在 PDF 第 2 页推论 1.4 紧后的三点例子回答全规模读法。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df1bdba338daa13f66ae5948d28d8470d853643957077c4c5ad2e03e65240121",
+  "repository": "lean4human/L4H-20261215-214241-CADB-EveryMaximumArithmeticIntersectionFamilyHasCommonElement",
+  "reviewer_operation": "site-review-f7Mm1pt_nm5egNo61EzZEhZyHtDipcTcBJz8BTWngjk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "作者稿第 2 页给出正整数底集与 N₁ 的含义，第 3 页定义 1 给出良好相交，第 22 页问每个极值系统的成员是否含同一个整数。第 3 版中英文明确给出 n≥1、合法性、达到最大基数和全族公共点。Lean 表达同一闭合命题，其肯定回答要求每个正规模的所有最大族都有公共点，其否定回答可由一个最大合法族的空全交见证。Albayrak 1.0 的三点例子满足该否定方向。第 6 节的渐近语境和后续文献的有限规模结论均按各自范围记载。",
+  "source_digest": "b7dff76c7ea4a7728f1d275ae8616a1cc840fdecc1df2dfa449c40ef008e38fd",
+  "target_id": "proposition"
+}
